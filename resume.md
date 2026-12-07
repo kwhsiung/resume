@@ -10,6 +10,18 @@
     - Email
         - kaiwenhsiung@gmail.com
 - Experience
+    - Ubiquiti Inc
+        - Title
+            - Frontend Developer
+        - Date
+            - Start
+                - Aug 2026
+            - End
+                - Present
+        - Location
+            - Taipei, Taipei City, Taiwan
+        - Location type
+            - Hybrid
     - Carousell Group
         - Title
             - Senior Software Engineer (Front-End)

@@ -111,7 +111,7 @@ function parseJob(node: Node): Job {
   const location = findChild(node, "Location");
   const locationType = findChild(node, "Location type");
   const employmentType = findChild(node, "Employment type");
-  const description = leaves(requireChild(node, "Description", where));
+  const descriptionNode = findChild(node, "Description");
   const skillsNode = findChild(node, "Skills");
   return {
     company,
@@ -120,7 +120,7 @@ function parseJob(node: Node): Job {
     location: location ? singleLeaf(location, `${where} > Location`) : undefined,
     locationType: locationType ? singleLeaf(locationType, `${where} > Location type`) : undefined,
     employmentType: employmentType ? singleLeaf(employmentType, `${where} > Employment type`) : undefined,
-    description,
+    description: descriptionNode ? leaves(descriptionNode) : [],
     skills: skillsNode ? leaves(skillsNode) : [],
   };
 }

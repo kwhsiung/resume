@@ -4,6 +4,11 @@ const MONTHS: Record<string, number> = {
 };
 
 function parseMonthYear(s: string): { year: number; month: number } {
+  // ponytail: "Present" = build date, so the duration freezes at the last CI build
+  if (s.trim() === "Present") {
+    const now = new Date();
+    return { year: now.getFullYear(), month: now.getMonth() };
+  }
   const [mon, year] = s.trim().split(/\s+/);
   if (!(mon in MONTHS) || !/^\d{4}$/.test(year ?? "")) {
     throw new Error(`Cannot parse "${s}" as "MMM YYYY"`);
